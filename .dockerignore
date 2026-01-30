@@ -1,0 +1,23 @@
+# Ignore build artifacts
+system-monitor
+system-monitor-mac
+system-monitor-linux-amd64
+*.db
+
+# Ignore git
+.git
+.gitignore
+
+# Ignore documentation
+README.md
+CLAUDE.md
+
+# Ignore Docker files
+Dockerfile*
+.dockerignore
+
+# Ignore macOS files
+.DS_Store
+
+# Ignore logs
+*.log

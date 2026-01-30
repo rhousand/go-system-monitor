@@ -1,0 +1,53 @@
+# Binaries
+system-monitor
+system-monitor-mac
+system-monitor-linux-amd64
+
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# TLS/SSL certificates and keys (NEVER commit these!)
+certs/
+*.pem
+*.key
+*.crt
+*.cer
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files (may contain secrets)
+.env
+.env.local
+
+# Security documentation with unimplemented features (potential attack vectors)
+SECURITY-TODO.md
+
+# Local development notes and scratchpad
+notes.txt
+notes/
+scratchpad/
+TODO.txt
+.local/

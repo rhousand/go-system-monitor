@@ -1,0 +1,22 @@
+FROM --platform=linux/amd64 golang:1.24-alpine AS builder
+
+# Install build dependencies for CGO and SQLite
+RUN apk add --no-cache gcc musl-dev sqlite-dev
+
+# Set working directory
+WORKDIR /app
+
+# Copy go mod files
+COPY go.mod go.sum ./
+
+# Download dependencies (allow Go to auto-download newer toolchain if needed)
+ENV GOTOOLCHAIN=auto
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build static binary for Linux amd64
+RUN CGO_ENABLED=1 \
+    go build -ldflags '-extldflags "-static"' \
+    -o system-monitor-linux-amd64 main.go

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-container" class="container">
+        <div class="card">
+            <h1>System Monitor</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div id="login-error" class="error"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-container" class="container" style="display: none;">
+        <header>
+            <h1>System Monitor</h1>
+            <div class="user-info">
+                <span id="current-user"></span>
+                <button id="change-password-btn" class="btn btn-secondary">Change Password</button>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="dashboard">
+                <span class="tab-icon">📊</span>
+                Dashboard
+            </button>
+            <button class="tab-btn" data-tab="processes">
+                <span class="tab-icon">⚙️</span>
+                Processes
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+                <span class="tab-icon">📈</span>
+                Analytics
+            </button>
+            <button class="tab-btn" id="admin-tab-btn" data-tab="admin" style="display: none;">
+                <span class="tab-icon">👥</span>
+                Admin
+            </button>
+        </nav>
+
+        <div class="dashboard-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>System Overview</h2>
+                    <p class="tab-description">Real-time system resource monitoring</p>
+                </div>
+                <div class="stats-grid">
+                    <!-- CPU -->
+                    <div class="stat-card">
+                        <h3>CPU Usage</h3>
+                        <div class="stat-value">
+                            <span id="cpu-usage" class="big-number">0%</span>
+                        </div>
+                        <div class="stat-detail">
+                            <p>Cores: <span id="cpu-cores">0</span></p>
+                            <div id="cpu-cores-detail"></div>
+                        </div>
+                    </div>
+
+                    <!-- Memory -->
+                    <div class="stat-card">
+                        <h3>Memory Usage</h3>
+                        <div class="stat-value">
+                            <span id="memory-usage" class="big-number">0%</span>
+                        </div>
+                        <div class="stat-detail">
+                            <p>Used: <span id="memory-used">0 GB</span></p>
+                            <p>Total: <span id="memory-total">0 GB</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Storage -->
+                    <div class="stat-card">
+                        <h3>Storage Usage</h3>
+                        <div class="stat-value">
+                            <span id="storage-usage" class="big-number">0%</span>
+                        </div>
+                        <div class="stat-detail">
+                            <p>Used: <span id="storage-used">0 GB</span></p>
+                            <p>Total: <span id="storage-total">0 GB</span></p>
+                            <p>Path: <span id="storage-path">/</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Network -->
+                    <div class="stat-card">
+                        <h3>Network Traffic</h3>
+                        <div class="stat-value">
+                            <span id="network-sent" class="medium-number">0 KB/s</span>
+                            <span class="stat-label">Sent</span>
+                        </div>
+                        <div class="stat-value">
+                            <span id="network-recv" class="medium-number">0 KB/s</span>
+                            <span class="stat-label">Received</span>
+                        </div>
+                        <div class="stat-detail">
+                            <p>Packets Sent/s: <span id="network-packets-sent">0</span></p>
+                            <p>Packets Recv/s: <span id="network-packets-recv">0</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Disk I/O -->
+                    <div class="stat-card">
+                        <h3>Disk I/O</h3>
+                        <div class="stat-value">
+                            <span id="disk-read" class="medium-number">0 KB/s</span>
+                            <span class="stat-label">Read</span>
+                        </div>
+                        <div class="stat-value">
+                            <span id="disk-write" class="medium-number">0 KB/s</span>
+                            <span class="stat-label">Write</span>
+                        </div>
+                        <div class="stat-detail">
+                            <p>Reads/s: <span id="disk-read-count">0</span></p>
+                            <p>Writes/s: <span id="disk-write-count">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processes Tab -->
+            <div id="processes-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Process Monitor</h2>
+                    <p class="tab-description">Top resource-consuming processes</p>
+                </div>
+                <div class="process-grid">
+                    <!-- Top CPU Processes -->
+                    <div class="stat-card">
+                        <h3>Top CPU Processes</h3>
+                        <div class="process-list" id="top-cpu-processes">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <!-- Top Memory Processes -->
+                    <div class="stat-card">
+                        <h3>Top Memory Processes</h3>
+                        <div class="process-list" id="top-memory-processes">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Historical Analytics</h2>
+                    <p class="tab-description">24-hour system performance trends</p>
+                </div>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>CPU Usage</h3>
+                        <canvas id="cpu-chart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Memory Usage</h3>
+                        <canvas id="memory-chart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Storage Usage</h3>
+                        <canvas id="storage-chart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Network Traffic</h3>
+                        <canvas id="network-chart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Disk I/O</h3>
+                        <canvas id="diskio-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div id="admin-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>User Management</h2>
+                    <p class="tab-description">Manage system users and permissions</p>
+                </div>
+
+                <!-- Create User Form -->
+                <div class="card">
+                    <h3>Create New User</h3>
+                    <form id="create-user-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-username">Username</label>
+                                <input type="text" id="new-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">Password</label>
+                                <input type="password" id="new-password" required>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="new-is-admin">
+                                    Admin User
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create User</button>
+                        <div id="create-user-message" class="message"></div>
+                    </form>
+                </div>
+
+                <!-- Users List -->
+                <div class="card">
+                    <h3>Existing Users</h3>
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Admin</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Password Modal -->
+        <div id="change-password-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Change Password</h2>
+                <form id="change-password-form">
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" required>
+                        <div class="password-requirements">
+                            <small>Requirements:</small>
+                            <ul>
+                                <li id="req-length">At least 8 characters</li>
+                                <li id="req-uppercase">One uppercase letter</li>
+                                <li id="req-lowercase">One lowercase letter</li>
+                                <li id="req-number">One number</li>
+                                <li id="req-special">One special character</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm New Password</label>
+                        <input type="password" id="confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                    <div id="change-password-message" class="message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
