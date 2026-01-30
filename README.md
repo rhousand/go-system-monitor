@@ -56,6 +56,84 @@ A secure web-based system monitoring application built with Go. Features real-ti
    ./generate-cert.sh
    ```
 
+## Building from Source
+
+### Quick Start
+
+Build for current platform only:
+```bash
+go build -o system-monitor main.go
+```
+
+### Build for All Platforms
+
+Build binaries for macOS, Linux, and Windows:
+```bash
+./build-all.sh
+```
+
+Binaries will be created in the `bin/` directory:
+- `bin/system-monitor-mac` - macOS (Intel/AMD64)
+- `bin/system-monitor-linux-amd64` - Linux x86_64
+- `bin/system-monitor-windows.exe` - Windows x86_64
+
+### Setting Up Cross-Compilation
+
+To build for Linux and Windows from macOS, you need cross-compilation tools.
+
+**macOS (using Homebrew)**:
+```bash
+# Install cross-compilation tools for Linux
+brew install FiloSottile/musl-cross/musl-cross
+
+# Install cross-compilation tools for Windows
+brew install mingw-w64
+```
+
+**Linux (Ubuntu/Debian)**:
+```bash
+# Install Windows cross-compilation tools
+sudo apt-get update
+sudo apt-get install gcc-mingw-w64-x86-64
+
+# Note: Linux builds work natively, no additional tools needed
+```
+
+**Windows (using WSL2)**:
+```bash
+# Install WSL2 with Ubuntu
+wsl --install -d Ubuntu
+
+# Inside WSL2, follow the Linux instructions above
+```
+
+### Build Script Behavior
+
+The `build-all.sh` script intelligently detects available cross-compilation tools:
+
+- **macOS binary**: Always builds (native compilation)
+- **Linux binary**: Builds if `x86_64-linux-musl-gcc` or `zig` is available
+- **Windows binary**: Builds if `x86_64-w64-mingw32-gcc` is available
+
+If cross-compilation tools are missing, the script will skip those platforms and show helpful installation instructions.
+
+### Build Troubleshooting
+
+**Build fails with "command not found"**:
+- Install the cross-compilation tools as shown above
+- Verify installation: `which x86_64-linux-musl-gcc` and `which x86_64-w64-mingw32-gcc`
+- Run `./build-all.sh` again
+
+**Binary doesn't run on target platform**:
+- Ensure you're using the correct binary for your OS
+- On Linux: Make executable with `chmod +x bin/system-monitor-linux-amd64`
+- Check binary architecture: `file bin/system-monitor-*`
+
+**CGO errors during build**:
+- Ensure you have a C compiler installed (`gcc` or equivalent)
+- On macOS: Install Xcode Command Line Tools (`xcode-select --install`)
+- The project requires CGO for SQLite support
+
 ## Running the Application
 
 1. Start the server:

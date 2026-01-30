@@ -2,6 +2,7 @@
 system-monitor
 system-monitor-mac
 system-monitor-linux-amd64
+bin/
 
 *.exe
 *.exe~

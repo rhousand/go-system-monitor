@@ -27,8 +27,8 @@ ENABLE_TLS=true go run main.go
 # Build the application
 go build -o system-monitor main.go
 
-# Build for Linux x86_64 (using Docker)
-./build-linux.sh
+# Build for all platforms (macOS, Linux, Windows)
+./build-all.sh
 
 # Run the built binary (HTTP mode)
 ./system-monitor
@@ -101,10 +101,12 @@ The application uses Go's `embed` package to bundle static files (HTML, CSS, JS)
 - **No `static/` directory needed**: All web assets are embedded at compile time
 
 ### Cross-Platform Compilation
-- `build-linux.sh` - Builds a statically-linked Linux x86_64 binary using Docker
-- Binary includes embedded static files and SQLite (no runtime dependencies)
-- Binds to `0.0.0.0:8080` by default (accessible from network)
-- Can be deployed to any Linux x86_64 system without Go installed
+- `build-all.sh` - Builds binaries for macOS, Linux, and Windows
+- Uses native Go cross-compilation (no Docker required)
+- Binaries include embedded static files and SQLite (no runtime dependencies)
+- Output directory: `bin/` (contains platform-specific binaries)
+- Can be deployed to any x86_64 system without Go installed
+- Requires cross-compile tools for Linux/Windows (see README.md for setup)
 
 ## Project Architecture
 
